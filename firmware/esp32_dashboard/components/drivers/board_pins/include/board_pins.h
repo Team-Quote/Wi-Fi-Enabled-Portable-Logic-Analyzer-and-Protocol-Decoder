@@ -1,0 +1,16 @@
+// board_pins.h - Public interface for board pins centralization
+//
+// 
+
+#pragma once
+
+#include "esp_err.h"
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+
+#ifdef __cplusplus
+}
+#endif

@@ -281,6 +281,8 @@ The MVP target is 100k samples. Larger captures are a stretch goal because firmw
 
 ### ESP32-S3 dashboard firmware
 
+^a128ee
+
 Repository location:
 
 ```text
@@ -289,32 +291,37 @@ firmware/esp32_dashboard/
 
 Main modules:
 
-```text
-main.c
-wifi_manager.c/.h
-http_server.c/.h
-websocket_server.c/.h
-capture_client.c/.h
-transport_spi_master.c/.h
-command_protocol.c/.h
-file_server.c/.h
-app_state.c/.h
-health_monitor.c/.h
-status_led.c/.h
-board_pins.c/.h
+```text  
+main.c  
+nvs_manager.c/.h  
+board_pins.c/.h  
+status_led.c/.h  
+spi_transport.c/.h  
+gpio_irq.c/.h  
+wifi_manager.c/.h  
+http_server.c/.h  
+websocket_server.c/.h  
+file_server.c/.h  
+capture_client.c/.h  
+command_protocol.c/.h  
+app_state.c/.h  
+health_monitor.c/.h  
 ```
 
-Responsibilities:
-
-- start Wi-Fi access point mode or connect to an existing Wi-Fi network
-- host the browser dashboard files
-- send capture settings to the RP2350/Pico 2
-- receive capture status from the RP2350/Pico 2
-- read captured waveform data from the RP2350/Pico 2 over SPI
-- stream or serve captured waveform data to the browser by HTTP/WebSocket
-- provide health/status information such as uptime, memory, Wi-Fi state, and capture state
-- provide optional UART debug logging
-
+Responsibilities:  
+  
+- initialize NVS and recover stored settings if needed  
+- start Wi-Fi access point mode or connect to an existing Wi-Fi network  
+- host the browser dashboard files  
+- provide REST-style HTTP endpoints and WebSocket streaming  
+- send capture settings to the RP2350/Pico 2  
+- receive capture status from the RP2350/Pico 2  
+- detect the RP2350/Pico 2 data-ready/status IRQ  
+- read captured waveform data from the RP2350/Pico 2 over SPI  
+- stream or serve captured waveform data to the browser by HTTP/WebSocket  
+- provide health/status information such as uptime, memory, Wi-Fi state, RP2350 link state, and capture state  
+- provide optional UART debug logging  
+  
 The ESP32-S3 is not the primary high-speed sampler in this architecture. Its job is networking, command handling, dashboard hosting, and data delivery.
 
 ### Browser dashboard
