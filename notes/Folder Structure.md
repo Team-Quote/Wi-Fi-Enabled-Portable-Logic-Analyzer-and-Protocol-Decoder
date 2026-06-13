@@ -5,7 +5,7 @@
 A monorepo is appropriate for this project because the final system includes multiple related deliverables that must stay synchronized:
 
 - RP2350/Pico 2 capture firmware
-- ESP32-S3 dashboard firmware
+- ESP32-S3 dashboard firmware ^b5bb8f
 - browser dashboard files
 - shared command and capture-data protocol definitions
 - Altium hardware design files
@@ -393,22 +393,22 @@ firmware/esp32_dashboard/
 
 This firmware owns networking, dashboard hosting, and device command/control.
 
-| Module | Responsibility |
-| --- | --- |
-| `main` | Boot sequence and top-level startup only. |
-| `nvs_manager` | NVS initialization and recovery. |
-| `board_pins` | Centralized pin definitions for SPI, IRQ, LEDs, buttons, and debug UART. |
-| `status_led` | Power, Wi-Fi, armed, triggered, and error indicators. |
-| `spi_transport` | SPI master connection to the RP2350/Pico 2. |
-| `gpio_irq` | Detects RP2350/Pico 2 data-ready/status IRQ. |
-| `wifi_manager` | Wi-Fi AP/STA setup and connection management. |
-| `http_server` | Serves dashboard files and REST-style endpoints. |
-| `websocket_server` | Sends capture status and waveform data to the browser. |
-| `file_server` | Serves embedded web assets from flash. |
-| `capture_client` | Sends capture settings to RP2350/Pico 2 and reads capture data. |
-| `command_protocol` | Formats commands and parses responses for the RP2350/Pico 2. |
-| `app_state` | Shared ESP32-S3 state protected by appropriate synchronization. |
-| `health_monitor` | Tracks uptime, heap usage, Wi-Fi status, link status, and capture errors. |
+| Module             | Responsibility                                                                             |
+| ------------------ | ------------------------------------------------------------------------------------------ |
+| `main`             | Boot sequence and top-level startup only.                                                  |
+| `nvs_manager`      | NVS initialization and recovery.                                                           |
+| `board_pins`       | Centralized ESP32-S3 pin definitions for SPI, IRQ, LEDs, buttons, and debug UART.          |
+| `status_led`       | Power, Wi-Fi, armed, triggered, and error indicators.                                      |
+| `spi_transport`    | ESP32-S3 SPIO master transport to the RP2350/Pico 2 SPI peripheral.                        |
+| `gpio_irq`         | ESP32-S3 GPIO interrupt handler for the RP2350/Pico 2 data-ready/status IRQ line.          |
+| `wifi_manager`     | Wi-Fi AP/STA setup and connection management.                                              |
+| `http_server`      | REST-style endpoints and dashboard HTTP routing.                                           |
+| `websocket_server` | Live capture status streaming to the browswer.                                             |
+| `file_server`      | Serves embedded browser dashboard assets from flash                                        |
+| `capture_client`   | High-level client that sends capture settings to the RP2350/Pico 2 and reads capture data. |
+| `command_protocol` | Formats commands and parses responses for the RP2350/Pico 2.                               |
+| `app_state`        | Shared ESP32-S3 dashboard/capture state protected by appropriate synchrnoization.          |
+| `health_monitor`   | Tracks uptime, heap usage, Wi-Fi status, RP2350 link status, and capture errors.           |
 
 Clean rule:
 
